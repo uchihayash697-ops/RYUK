@@ -1,0 +1,899 @@
+--// Deathless Aura HISTORY 📖
+--// Fictional Archive
+--// Roblox Studio LocalScript
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local Lighting = game:GetService("Lighting")
+local SoundService = game:GetService("SoundService")
+
+local Player = Players.LocalPlayer
+local PlayerGui = Player:WaitForChild("PlayerGui")
+
+--==================================================
+-- CLEAN OLD
+--==================================================
+
+local OldGui = PlayerGui:FindFirstChild("DeathlessAuraHistory")
+if OldGui then
+	OldGui:Destroy()
+end
+
+local OldBlur = Lighting:FindFirstChild("DeathlessAuraBlur")
+if OldBlur then
+	OldBlur:Destroy()
+end
+
+local OldMusic = SoundService:FindFirstChild("DeathlessAuraMusic")
+if OldMusic then
+	OldMusic:Destroy()
+end
+
+local OldFlip = SoundService:FindFirstChild("DeathlessAuraPageFlip")
+if OldFlip then
+	OldFlip:Destroy()
+end
+
+--==================================================
+-- BLUR
+--==================================================
+
+local Blur = Instance.new("BlurEffect")
+Blur.Name = "DeathlessAuraBlur"
+Blur.Size = 0
+Blur.Parent = Lighting
+
+TweenService:Create(
+	Blur,
+	TweenInfo.new(0.5, Enum.EasingStyle.Quad),
+	{Size = 16}
+):Play()
+
+--==================================================
+-- SOUNDS
+--==================================================
+
+local BackgroundMusic = Instance.new("Sound")
+BackgroundMusic.Name = "DeathlessAuraMusic"
+BackgroundMusic.SoundId = "rbxassetid://1844613809"
+BackgroundMusic.Volume = 0.25
+BackgroundMusic.Looped = true
+BackgroundMusic.Parent = SoundService
+
+local FlipSound = Instance.new("Sound")
+FlipSound.Name = "DeathlessAuraPageFlip"
+FlipSound.SoundId = "rbxassetid://7457080717"
+FlipSound.Volume = 0.7
+FlipSound.Parent = SoundService
+
+pcall(function()
+	BackgroundMusic:Play()
+end)
+
+--==================================================
+-- GUI
+--==================================================
+
+local Gui = Instance.new("ScreenGui")
+Gui.Name = "DeathlessAuraHistory"
+Gui.ResetOnSpawn = false
+Gui.IgnoreGuiInset = true
+Gui.ZIndexBehavior = Enum.ZIndexBehavior.Global
+Gui.DisplayOrder = 999999
+Gui.Parent = PlayerGui
+
+--==================================================
+-- HOLDER
+--==================================================
+
+local Holder = Instance.new("Frame")
+Holder.Name = "Holder"
+Holder.Size = UDim2.new(0, 300, 0, 370)
+Holder.Position = UDim2.new(0.5, -150, 0.5, -185)
+Holder.BackgroundTransparency = 1
+Holder.Parent = Gui
+
+local Scale = Instance.new("UIScale")
+Scale.Scale = 0.9
+Scale.Parent = Holder
+
+TweenService:Create(
+	Scale,
+	TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+	{Scale = 1}
+):Play()
+
+--==================================================
+-- CORNER FUNCTION
+--==================================================
+
+local function Corner(Object, Radius)
+	local C = Instance.new("UICorner")
+	C.CornerRadius = UDim.new(0, Radius)
+	C.Parent = Object
+	return C
+end
+
+--==================================================
+-- LEATHER BOOK COVER
+--==================================================
+
+local Cover = Instance.new("Frame")
+Cover.Name = "LeatherCover"
+Cover.Size = UDim2.new(0, 235, 0, 320)
+Cover.Position = UDim2.new(0.5, -117, 0, 0)
+Cover.BackgroundColor3 = Color3.fromRGB(49, 24, 13)
+Cover.BorderSizePixel = 0
+Cover.Parent = Holder
+
+Corner(Cover, 14)
+
+local LeatherGradient = Instance.new("UIGradient")
+LeatherGradient.Rotation = 90
+LeatherGradient.Color = ColorSequence.new({
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(88, 47, 26)),
+	ColorSequenceKeypoint.new(0.5, Color3.fromRGB(57, 28, 15)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(26, 11, 6))
+})
+LeatherGradient.Parent = Cover
+
+--==================================================
+-- LEATHER TEXTURE
+--==================================================
+
+for i = 1, 40 do
+	local Texture = Instance.new("Frame")
+	Texture.BorderSizePixel = 0
+	Texture.BackgroundColor3 = Color3.fromRGB(135, 77, 40)
+	Texture.BackgroundTransparency = 0.91
+
+	Texture.Size = UDim2.new(
+		0,
+		math.random(8, 50),
+		0,
+		math.random(1, 3)
+	)
+
+	Texture.Position = UDim2.new(
+		math.random(4, 96) / 100,
+		0,
+		math.random(4, 96) / 100,
+		0
+	)
+
+	Texture.Rotation = math.random(-25, 25)
+	Texture.ZIndex = 2
+	Texture.Parent = Cover
+end
+
+--==================================================
+-- COVER BORDER
+--==================================================
+
+local CoverStroke = Instance.new("UIStroke")
+CoverStroke.Thickness = 2
+CoverStroke.Color = Color3.fromRGB(160, 112, 56)
+CoverStroke.Transparency = 0.15
+CoverStroke.Parent = Cover
+
+local InnerBorder = Instance.new("Frame")
+InnerBorder.Size = UDim2.new(1, -22, 1, -22)
+InnerBorder.Position = UDim2.new(0, 11, 0, 11)
+InnerBorder.BackgroundTransparency = 1
+InnerBorder.ZIndex = 5
+InnerBorder.Parent = Cover
+
+Corner(InnerBorder, 9)
+
+local InnerStroke = Instance.new("UIStroke")
+InnerStroke.Thickness = 1
+InnerStroke.Color = Color3.fromRGB(192, 142, 72)
+InnerStroke.Transparency = 0.35
+InnerStroke.Parent = InnerBorder
+
+--==================================================
+-- COVER DECORATIONS
+--==================================================
+
+local function AddDiamond(Position)
+	local Diamond = Instance.new("TextLabel")
+	Diamond.Size = UDim2.new(0, 25, 0, 25)
+	Diamond.Position = Position
+	Diamond.BackgroundTransparency = 1
+	Diamond.Text = "◆"
+	Diamond.TextColor3 = Color3.fromRGB(191, 142, 72)
+	Diamond.TextSize = 13
+	Diamond.Font = Enum.Font.GothamBlack
+	Diamond.ZIndex = 8
+	Diamond.Parent = Cover
+end
+
+AddDiamond(UDim2.new(0, 14, 0, 14))
+AddDiamond(UDim2.new(1, -39, 0, 14))
+AddDiamond(UDim2.new(0, 14, 1, -39))
+AddDiamond(UDim2.new(1, -39, 1, -39))
+
+--==================================================
+-- COVER TEXT
+--==================================================
+
+local ArchiveText = Instance.new("TextLabel")
+ArchiveText.Size = UDim2.new(1, -30, 0, 25)
+ArchiveText.Position = UDim2.new(0, 15, 0, 42)
+ArchiveText.BackgroundTransparency = 1
+ArchiveText.Text = "THE OFFICIAL ARCHIVE"
+ArchiveText.TextColor3 = Color3.fromRGB(198, 156, 91)
+ArchiveText.TextSize = 9
+ArchiveText.Font = Enum.Font.GothamMedium
+ArchiveText.ZIndex = 9
+ArchiveText.Parent = Cover
+
+local CoverTitle = Instance.new("TextLabel")
+CoverTitle.Size = UDim2.new(1, -30, 0, 90)
+CoverTitle.Position = UDim2.new(0, 15, 0.5, -45)
+CoverTitle.BackgroundTransparency = 1
+CoverTitle.Text = "Deathless Aura\nHISTORY 🫠"
+CoverTitle.TextColor3 = Color3.fromRGB(229, 191, 116)
+CoverTitle.TextSize = 22
+CoverTitle.Font = Enum.Font.GothamBlack
+CoverTitle.TextWrapped = true
+CoverTitle.TextStrokeTransparency = 0.8
+CoverTitle.ZIndex = 9
+CoverTitle.Parent = Cover
+
+local CoverLine = Instance.new("Frame")
+CoverLine.Size = UDim2.new(0, 105, 0, 1)
+CoverLine.Position = UDim2.new(0.5, -52, 0.72, 0)
+CoverLine.BackgroundColor3 = Color3.fromRGB(185, 134, 67)
+CoverLine.BorderSizePixel = 0
+CoverLine.ZIndex = 9
+CoverLine.Parent = Cover
+
+local Founded = Instance.new("TextLabel")
+Founded.Size = UDim2.new(1, -30, 0, 45)
+Founded.Position = UDim2.new(0, 15, 0.77, 0)
+Founded.BackgroundTransparency = 1
+Founded.Text = "FOUNDED • 4 November\nNEWSMITH"
+Founded.TextColor3 = Color3.fromRGB(194, 150, 87)
+Founded.TextSize = 10
+Founded.Font = Enum.Font.GothamMedium
+Founded.ZIndex = 9
+Founded.Parent = Cover
+
+--==================================================
+-- OPEN BUTTON
+--==================================================
+
+local OpenButton = Instance.new("TextButton")
+OpenButton.Size = UDim2.new(0, 115, 0, 38)
+OpenButton.Position = UDim2.new(1, 5, 0.5, -19)
+OpenButton.BackgroundColor3 = Color3.fromRGB(77, 41, 21)
+OpenButton.BorderSizePixel = 0
+OpenButton.Text = "OPEN PAGE  →"
+OpenButton.TextColor3 = Color3.fromRGB(230, 191, 116)
+OpenButton.TextSize = 11
+OpenButton.Font = Enum.Font.GothamBold
+OpenButton.AutoButtonColor = false
+OpenButton.Parent = Holder
+
+Corner(OpenButton, 8)
+
+local OpenStroke = Instance.new("UIStroke")
+OpenStroke.Thickness = 1
+OpenStroke.Color = Color3.fromRGB(165, 116, 57)
+OpenStroke.Parent = OpenButton
+
+--==================================================
+-- STORY
+--==================================================
+
+local Pages = {
+
+	{
+		"PAGE I — THE BEGINNING",
+
+		"4 November.\n\nNewsmith ki fictional digital duniya mein ek ordinary din tha. Lekin isi din ek naya naam saamne aaya — Deathless Aura.\n\nIs Aura ki foundation Aayan ne rakhi. Uska vision tha ek aisi community banana jahan unity, loyalty aur creativity sabse important ho.\n\nShuruaat chhoti thi, lekin vision bada tha."
+	},
+
+	{
+		"PAGE II — THE FIRST BANNER",
+
+		"Deathless Aura ka pehla banner sirf ek design nahi tha.\n\nWoh ek identity thi.\n\nDheere-dheere Newsmith mein Deathless ka naam spread hone laga. Naye members aaye, naye ideas aaye aur community grow hone lagi.\n\nHar member Deathless ki fictional history mein ek naya chapter add kar raha tha.\n\n4 November Deathless Aura ka founding day ban gaya."
+	},
+
+	{
+		"PAGE III — THE LEADERS",
+
+		"Deathless Aura ke founder aur leader the Aayan.\n\nLekin Aura ki journey mein MAX — 2ND LEADER — ka bhi ek special role tha.\n\nMAX ne Deathless ke liye bohot kuch kiya. Members ko support karna, ideas dena, community ko organize karna aur difficult moments mein Deathless ke saath khade rehna uske important contributions mein se the.\n\nAayan vision lekar aaya tha, aur MAX ne us vision ko grow karne mein apna contribution diya."
+	},
+
+	{
+		"PAGE IV — THE RISE",
+
+		"Time ke saath Deathless Aura grow karta gaya.\n\nAayan leadership sambhal raha tha aur MAX 2ND LEADER ke taur par community ko support karta raha.\n\nNaye members, naye designs aur naye ideas ne Deathless ki identity ko aur powerful banaya.\n\nNewsmith ki fictional history mein Deathless Aura ab ek rising Aura ke naam se jaana jaane laga."
+	},
+
+	{
+		"PAGE V — THE CODE",
+
+		"Deathless Aura ka sabse important rule koi secret code nahi tha.\n\nWoh tha — LOYALTY.\n\nAayan maanta tha ki leader sirf orders dene wala nahi hota. Leader woh hota hai jo apni community ko direction deta hai.\n\nMAX ne bhi isi principle ko follow kiya aur Deathless ke liye apna contribution deta raha.\n\nDeathless ka code simple tha:\n\nLOYALTY • UNITY • RESPECT"
+	},
+
+	{
+		"PAGE VI — THE GOLDEN ERA",
+
+		"Deathless Aura ka golden era tab shuru hua jab community sirf ek group nahi rahi.\n\nHar member apni creativity aur personality ke saath Aura ki story mein ek chapter add kar raha tha.\n\nAayan ki leadership aur MAX ki dedication ne Deathless ki journey ko aur memorable banaya.\n\n4 November ab sirf ek date nahi thi.\n\nWoh Deathless Aura ki beginning ka symbol thi."
+	},
+
+	{
+		"PAGE VII — THE LEGACY",
+
+		"FOUNDED: 4 November\nBIRTHPLACE: NEWSMITH\nFOUNDER & LEADER: AAYAN\n2ND LEADER: MAX\n\nDeathless Aura ki fictional history ka final chapter kabhi complete nahi hua.\n\nAayan ne foundation rakhi.\n\nMAX ne us foundation ko support aur strengthen karne mein bohot kuch contribute kiya.\n\nAur members ne story ko aage badhaya.\n\nTHE BOOK MAY END...\nBUT THE Aura'S STORY CONTINUES.\n\n— Deathless Aura 🫠"
+	}
+
+}
+
+--==================================================
+-- STORY BOOK
+--==================================================
+
+local Book = Instance.new("Frame")
+Book.Name = "StoryBook"
+Book.Size = UDim2.new(0, 500, 0, 305)
+Book.Position = UDim2.new(0.5, -250, 0.5, -152)
+Book.BackgroundColor3 = Color3.fromRGB(46, 24, 12)
+Book.BorderSizePixel = 0
+Book.Visible = false
+Book.Parent = Gui
+
+Corner(Book, 13)
+
+local BookStroke = Instance.new("UIStroke")
+BookStroke.Thickness = 2
+BookStroke.Color = Color3.fromRGB(150, 103, 51)
+BookStroke.Parent = Book
+
+--==================================================
+-- LEFT PAGE
+--==================================================
+
+local LeftPage = Instance.new("Frame")
+LeftPage.Size = UDim2.new(0.5, -6, 1, -12)
+LeftPage.Position = UDim2.new(0, 6, 0, 6)
+LeftPage.BackgroundColor3 = Color3.fromRGB(222, 198, 149)
+LeftPage.BorderSizePixel = 0
+LeftPage.Parent = Book
+
+Corner(LeftPage, 7)
+
+local LeftGradient = Instance.new("UIGradient")
+LeftGradient.Rotation = 90
+LeftGradient.Color = ColorSequence.new({
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(239, 219, 177)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(191, 160, 104))
+})
+LeftGradient.Parent = LeftPage
+
+--==================================================
+-- TORN PAPER EFFECT
+--==================================================
+
+local function AddTornEffect(PageObject)
+
+	for i = 1, 24 do
+
+		local Tear = Instance.new("Frame")
+		Tear.BorderSizePixel = 0
+		Tear.BackgroundColor3 = Color3.fromRGB(104, 76, 43)
+		Tear.BackgroundTransparency = 0.6
+
+		Tear.Size = UDim2.new(
+			0,
+			math.random(3, 11),
+			0,
+			math.random(2, 6)
+		)
+
+		Tear.Position = UDim2.new(
+			math.random(0, 100) / 100,
+			0,
+			math.random(0, 100) / 100,
+			0
+		)
+
+		Tear.Rotation = math.random(-25, 25)
+		Tear.ZIndex = 3
+		Tear.Parent = PageObject
+	end
+
+	for i = 1, 15 do
+
+		local Scratch = Instance.new("Frame")
+		Scratch.BorderSizePixel = 0
+		Scratch.BackgroundColor3 = Color3.fromRGB(100, 72, 40)
+		Scratch.BackgroundTransparency = 0.88
+
+		Scratch.Size = UDim2.new(
+			0,
+			math.random(8, 35),
+			0,
+			1
+		)
+
+		Scratch.Position = UDim2.new(
+			math.random(5, 95) / 100,
+			0,
+			math.random(5, 95) / 100,
+			0
+		)
+
+		Scratch.Rotation = math.random(-15, 15)
+		Scratch.ZIndex = 3
+		Scratch.Parent = PageObject
+	end
+
+end
+
+AddTornEffect(LeftPage)
+
+--==================================================
+-- STORY TEXT
+--==================================================
+
+local PageTitle = Instance.new("TextLabel")
+PageTitle.Size = UDim2.new(1, -24, 0, 43)
+PageTitle.Position = UDim2.new(0, 12, 0, 12)
+PageTitle.BackgroundTransparency = 1
+PageTitle.TextColor3 = Color3.fromRGB(69, 40, 20)
+PageTitle.TextSize = 14
+PageTitle.Font = Enum.Font.Garamond
+PageTitle.TextWrapped = true
+PageTitle.ZIndex = 8
+PageTitle.Parent = LeftPage
+
+local StoryText = Instance.new("TextLabel")
+StoryText.Size = UDim2.new(1, -25, 1, -66)
+StoryText.Position = UDim2.new(0, 13, 0, 57)
+StoryText.BackgroundTransparency = 1
+StoryText.TextColor3 = Color3.fromRGB(57, 37, 21)
+StoryText.TextSize = 11
+StoryText.Font = Enum.Font.Garamond
+StoryText.TextWrapped = true
+StoryText.TextXAlignment = Enum.TextXAlignment.Left
+StoryText.TextYAlignment = Enum.TextYAlignment.Top
+StoryText.ZIndex = 8
+StoryText.Parent = LeftPage
+
+--==================================================
+-- RIGHT PAGE
+--==================================================
+
+local RightPage = Instance.new("Frame")
+RightPage.Name = "RightPage"
+RightPage.Size = UDim2.new(0.5, -6, 1, -12)
+RightPage.Position = UDim2.new(0.5, 0, 0, 6)
+RightPage.BackgroundColor3 = Color3.fromRGB(213, 188, 137)
+RightPage.BorderSizePixel = 0
+RightPage.Parent = Book
+
+Corner(RightPage, 7)
+
+local RightGradient = Instance.new("UIGradient")
+RightGradient.Rotation = 90
+RightGradient.Color = ColorSequence.new({
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(235, 213, 170)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(183, 151, 96))
+})
+RightGradient.Parent = RightPage
+
+AddTornEffect(RightPage)
+
+--==================================================
+-- RIGHT PAGE QUOTE
+--==================================================
+
+local Quote = Instance.new("TextLabel")
+Quote.Size = UDim2.new(1, -30, 0, 115)
+Quote.Position = UDim2.new(0, 15, 0.5, -57)
+Quote.BackgroundTransparency = 1
+Quote.Text = "\"AN Aura IS BUILT\nONE CHAPTER AT A TIME.\""
+Quote.TextColor3 = Color3.fromRGB(73, 44, 23)
+Quote.TextSize = 16
+Quote.Font = Enum.Font.Garamond
+Quote.TextWrapped = true
+Quote.TextXAlignment = Enum.TextXAlignment.Center
+Quote.TextYAlignment = Enum.TextYAlignment.Center
+Quote.ZIndex = 8
+Quote.Parent = RightPage
+
+local Archive = Instance.new("TextLabel")
+Archive.Size = UDim2.new(1, -20, 0, 20)
+Archive.Position = UDim2.new(0, 10, 1, -32)
+Archive.BackgroundTransparency = 1
+Archive.Text = "— Deathless Aura ARCHIVE —"
+Archive.TextColor3 = Color3.fromRGB(94, 61, 30)
+Archive.TextSize = 8
+Archive.Font = Enum.Font.GothamBold
+Archive.ZIndex = 8
+Archive.Parent = RightPage
+
+--==================================================
+-- PAGE FLIP LAYER
+--==================================================
+
+local FlipPage = Instance.new("Frame")
+FlipPage.Name = "FlipPage"
+FlipPage.Size = UDim2.new(0, 2, 1, -12)
+FlipPage.Position = UDim2.new(0.5, 0, 0, 6)
+FlipPage.BackgroundColor3 = Color3.fromRGB(229, 207, 163)
+FlipPage.BorderSizePixel = 0
+FlipPage.Visible = false
+FlipPage.ZIndex = 30
+FlipPage.Parent = Book
+
+Corner(FlipPage, 7)
+
+local FlipGradient = Instance.new("UIGradient")
+FlipGradient.Rotation = 90
+FlipGradient.Color = ColorSequence.new({
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(241, 220, 179)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(190, 159, 103))
+})
+FlipGradient.Parent = FlipPage
+
+local FlipTitle = Instance.new("TextLabel")
+FlipTitle.Size = UDim2.new(1, -20, 0, 40)
+FlipTitle.Position = UDim2.new(0, 10, 0, 12)
+FlipTitle.BackgroundTransparency = 1
+FlipTitle.TextColor3 = Color3.fromRGB(70, 40, 20)
+FlipTitle.TextSize = 12
+FlipTitle.Font = Enum.Font.Garamond
+FlipTitle.TextWrapped = true
+FlipTitle.ZIndex = 31
+FlipTitle.Parent = FlipPage
+
+local FlipText = Instance.new("TextLabel")
+FlipText.Size = UDim2.new(1, -20, 1, -62)
+FlipText.Position = UDim2.new(0, 10, 0, 54)
+FlipText.BackgroundTransparency = 1
+FlipText.TextColor3 = Color3.fromRGB(57, 37, 21)
+FlipText.TextSize = 10
+FlipText.Font = Enum.Font.Garamond
+FlipText.TextWrapped = true
+FlipText.TextXAlignment = Enum.TextXAlignment.Left
+FlipText.TextYAlignment = Enum.TextYAlignment.Top
+FlipText.ZIndex = 31
+FlipText.Parent = FlipPage
+
+--==================================================
+-- PAGE NUMBER
+--==================================================
+
+local PageNumber = Instance.new("TextLabel")
+PageNumber.Size = UDim2.new(0, 60, 0, 18)
+PageNumber.Position = UDim2.new(0.5, -30, 1, -25)
+PageNumber.BackgroundTransparency = 1
+PageNumber.TextColor3 = Color3.fromRGB(73, 46, 24)
+PageNumber.TextSize = 9
+PageNumber.Font = Enum.Font.GothamBold
+PageNumber.ZIndex = 10
+PageNumber.Parent = Book
+
+--==================================================
+-- PREVIOUS BUTTON
+--==================================================
+
+local Prev = Instance.new("TextButton")
+Prev.Size = UDim2.new(0, 72, 0, 30)
+Prev.Position = UDim2.new(0, 10, 1, 7)
+Prev.BackgroundColor3 = Color3.fromRGB(69, 37, 18)
+Prev.BorderSizePixel = 0
+Prev.Text = "← PREV"
+Prev.TextColor3 = Color3.fromRGB(225, 185, 108)
+Prev.TextSize = 9
+Prev.Font = Enum.Font.GothamBold
+Prev.AutoButtonColor = false
+Prev.Parent = Book
+
+Corner(Prev, 7)
+
+--==================================================
+-- NEXT BUTTON
+--==================================================
+
+local Next = Instance.new("TextButton")
+Next.Size = UDim2.new(0, 72, 0, 30)
+Next.Position = UDim2.new(1, -82, 1, 7)
+Next.BackgroundColor3 = Color3.fromRGB(69, 37, 18)
+Next.BorderSizePixel = 0
+Next.Text = "NEXT →"
+Next.TextColor3 = Color3.fromRGB(225, 185, 108)
+Next.TextSize = 9
+Next.Font = Enum.Font.GothamBold
+Next.AutoButtonColor = false
+Next.Parent = Book
+
+Corner(Next, 7)
+
+--==================================================
+-- CLOSE BUTTON
+--==================================================
+
+local Close = Instance.new("TextButton")
+Close.Size = UDim2.new(0, 29, 0, 29)
+Close.Position = UDim2.new(1, -34, 0, -35)
+Close.BackgroundColor3 = Color3.fromRGB(61, 30, 15)
+Close.BorderSizePixel = 0
+Close.Text = "✕"
+Close.TextColor3 = Color3.fromRGB(226, 185, 108)
+Close.TextSize = 13
+Close.Font = Enum.Font.GothamBold
+Close.AutoButtonColor = false
+Close.Parent = Book
+
+Corner(Close, 15)
+
+--==================================================
+-- PAGE SYSTEM
+--==================================================
+
+local CurrentPage = 1
+local Turning = false
+
+local function UpdatePage()
+
+	local Data = Pages[CurrentPage]
+
+	PageTitle.Text = Data[1]
+	StoryText.Text = Data[2]
+	PageNumber.Text = CurrentPage .. " / 7"
+
+	Prev.Visible = CurrentPage > 1
+
+	if CurrentPage == 7 then
+		Next.Text = "FINISH ✓"
+	else
+		Next.Text = "NEXT →"
+	end
+
+end
+
+--==================================================
+-- PAGE FLIP FUNCTION
+--==================================================
+
+local function FlipTo(NewPage, Direction)
+
+	if Turning then
+		return
+	end
+
+	if NewPage < 1 or NewPage > #Pages then
+		return
+	end
+
+	Turning = true
+
+	-- Flip sound
+	if PageFlipSound then
+		PageFlipSound:Play()
+	end
+
+	FlipPage.Visible = true
+
+	if Direction == "NEXT" then
+		FlipPage.Position = UDim2.new(
+			0.5, 0,
+			0, 6
+		)
+	else
+		FlipPage.Position = UDim2.new(
+			0, 6,
+			0, 6
+		)
+	end
+
+	FlipPage.Size = UDim2.new(
+		0, 2,
+		1, -12
+	)
+
+	-- First half of flip
+	local OpenFlip = TweenService:Create(
+		FlipPage,
+		TweenInfo.new(
+			0.22,
+			Enum.EasingStyle.Quad,
+			Enum.EasingDirection.Out
+		),
+		{
+			Size = UDim2.new(
+				0.5, -6,
+				1, -12
+			)
+		}
+	)
+
+	OpenFlip:Play()
+	OpenFlip.Completed:Wait()
+
+	-- Change page
+	CurrentPage = NewPage
+	UpdatePage()
+
+	task.wait(0.03)
+
+	-- Second half of flip
+	local CloseFlip = TweenService:Create(
+		FlipPage,
+		TweenInfo.new(
+			0.22,
+			Enum.EasingStyle.Quad,
+			Enum.EasingDirection.In
+		),
+		{
+			Size = UDim2.new(
+				0, 2,
+				1, -12
+			)
+		}
+	)
+
+	CloseFlip:Play()
+	CloseFlip.Completed:Wait()
+
+	FlipPage.Visible = false
+	Turning = false
+
+end
+
+
+--==================================================
+-- NEXT BUTTON
+--==================================================
+
+Next.MouseButton1Click:Connect(function()
+
+	if Turning then
+		return
+	end
+
+	if CurrentPage < #Pages then
+
+		FlipTo(
+			CurrentPage + 1,
+			"NEXT"
+		)
+
+	else
+
+		-- Finished
+		Next.Text = "FINISHED ✓"
+
+		task.wait(0.5)
+
+		Book.Visible = false
+		Cover.Visible = true
+		OpenButton.Visible = true
+
+	end
+
+end)
+
+
+--==================================================
+-- PREVIOUS BUTTON
+--==================================================
+
+Prev.MouseButton1Click:Connect(function()
+
+	if Turning then
+		return
+	end
+
+	if CurrentPage > 1 then
+
+		FlipTo(
+			CurrentPage - 1,
+			"PREV"
+		)
+
+	end
+
+end)
+
+
+--==================================================
+-- OPEN PAGE
+--==================================================
+
+OpenButton.MouseButton1Click:Connect(function()
+
+	Cover.Visible = false
+	OpenButton.Visible = false
+
+	Book.Visible = true
+
+	CurrentPage = 1
+	UpdatePage()
+
+end)
+
+
+--==================================================
+-- CLOSE
+--==================================================
+
+Close.MouseButton1Click:Connect(function()
+
+	local BlurOut = TweenService:Create(
+		Blur,
+		TweenInfo.new(0.35),
+		{Size = 0}
+	)
+
+	BlurOut:Play()
+
+	if BackgroundMusic then
+		TweenService:Create(
+			BackgroundMusic,
+			TweenInfo.new(0.3),
+			{Volume = 0}
+		):Play()
+	end
+
+	task.wait(0.35)
+
+	Gui:Destroy()
+
+	if BackgroundMusic then
+		BackgroundMusic:Destroy()
+	end
+
+	if Blur then
+		Blur:Destroy()
+	end
+
+end)
+
+
+--==================================================
+-- INITIAL STATE
+--==================================================
+
+Cover.Visible = true
+OpenButton.Visible = true
+Book.Visible = false
+FlipPage.Visible = false
+
+CurrentPage = 1
+Turning = false
+
+UpdatePage()
+
+
+--==================================================
+-- BACKGROUND MUSIC
+--==================================================
+
+if BackgroundMusic then
+	BackgroundMusic.Looped = true
+	BackgroundMusic.Volume = 0.25
+	BackgroundMusic:Play()
+end
+
+
+--==================================================
+-- BACKGROUND BLUR
+--==================================================
+
+if Blur then
+
+	TweenService:Create(
+		Blur,
+		TweenInfo.new(0.5),
+		{Size = 16}
+	):Play()
+
+end
+
