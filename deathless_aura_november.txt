@@ -322,13 +322,13 @@ local Pages = {
 	{
 		"PAGE VI — THE GOLDEN ERA",
 
-		"Deathless Aura ka golden era tab shuru hua jab community sirf ek group nahi rahi.\n\nHar member apni creativity aur personality ke saath Aura ki story mein ek chapter add kar raha tha.\n\nAayan ki leadership aur MAX ki dedication ne Deathless ki journey ko aur memorable banaya.\n\n4 November ab sirf ek date nahi thi.\n\nWoh Deathless Aura ki beginning ka symbol thi."
+		"Deathless Aura ka golden era tab shuru hua jab community sirf ek group nahi rahi.\n\nHar member apni creativity aur personality ke saath Aura ki story mein ek chapter add kar raha tha.\n\nAayan ki leadership aur obito ki dedication ne Deathless ki journey ko aur memorable banaya.\n\n4 November ab sirf ek date nahi thi.\n\nWoh Deathless Aura ki beginning ka symbol thi."
 	},
 
 	{
 		"PAGE VII — THE LEGACY",
 
-		"FOUNDED: 4 November\nBIRTHPLACE: NEWSMITH\nFOUNDER & LEADER: AAYAN\n2ND LEADER: MAX\n\nDeathless Aura ki fictional history ka final chapter kabhi complete nahi hua.\n\nAayan ne foundation rakhi.\n\nMAX ne us foundation ko support aur strengthen karne mein bohot kuch contribute kiya.\n\nAur members ne story ko aage badhaya.\n\nTHE BOOK MAY END...\nBUT THE Aura'S STORY CONTINUES.\n\n— Deathless Aura 🫠"
+		"FOUNDED: 4 November\nBIRTHPLACE: NEWSMITH\nFOUNDER & LEADER: obito\n2ND LEADER: MAX\n\nDeathless Aura ki fictional history ka final chapter kabhi complete nahi hua.\n\nAayan ne foundation rakhi.\n\nInezz ne us foundation ko support aur strengthen karne mein bohot kuch contribute kiya.\n\nAur members ne story ko aage badhaya.\n\nTHE BOOK MAY END...\nBUT THE Aura'S STORY CONTINUES.\n\n— Deathless Aura 🫠"
 	}
 
 }
