@@ -1,0 +1,613 @@
+--==================================================
+-- Deathless Aura ⛩️ JOIN GUI
+-- ROBLOX STUDIO LOCAL SCRIPT
+--==================================================
+
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+
+local Player = Players.LocalPlayer
+local PlayerGui = Player:WaitForChild("PlayerGui")
+
+--==================================================
+-- REMOVE OLD GUI
+--==================================================
+
+local OldGui = PlayerGui:FindFirstChild("AlphaEmpireJoin")
+
+if OldGui then
+	OldGui:Destroy()
+end
+
+--==================================================
+-- MAIN GUI
+--==================================================
+
+local Gui = Instance.new("ScreenGui")
+Gui.Name = "AlphaEmpireJoin"
+Gui.ResetOnSpawn = false
+Gui.IgnoreGuiInset = true
+Gui.DisplayOrder = 999
+Gui.Parent = PlayerGui
+
+--==================================================
+-- SIDE ⛩️ BUTTON
+--==================================================
+
+local SideButton = Instance.new("TextButton")
+SideButton.Name = "SideButton"
+SideButton.Size = UDim2.new(0, 52, 0, 52)
+SideButton.Position = UDim2.new(0, 10, 0.5, -26)
+SideButton.BackgroundColor3 = Color3.fromRGB(25, 20, 15)
+SideButton.Text = "⛩️"
+SideButton.TextSize = 25
+SideButton.Font = Enum.Font.GothamBlack
+SideButton.TextColor3 = Color3.fromRGB(255, 220, 120)
+SideButton.AutoButtonColor = true
+SideButton.Parent = Gui
+
+local SideCorner = Instance.new("UICorner")
+SideCorner.CornerRadius = UDim.new(0, 14)
+SideCorner.Parent = SideButton
+
+local SideStroke = Instance.new("UIStroke")
+SideStroke.Color = Color3.fromRGB(190, 140, 55)
+SideStroke.Thickness = 2
+SideStroke.Parent = SideButton
+
+--==================================================
+-- MAIN FRAME
+--==================================================
+
+local Main = Instance.new("Frame")
+Main.Name = "Main"
+Main.Size = UDim2.new(0, 400, 0, 325)
+Main.Position = UDim2.new(0.5, -200, 0.5, -162)
+Main.BackgroundColor3 = Color3.fromRGB(18, 15, 12)
+Main.Parent = Gui
+
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 16)
+MainCorner.Parent = Main
+
+local MainStroke = Instance.new("UIStroke")
+MainStroke.Color = Color3.fromRGB(190, 140, 55)
+MainStroke.Thickness = 2
+MainStroke.Parent = Main
+
+--==================================================
+-- FIRST SCREEN
+--==================================================
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, -20, 0, 45)
+Title.Position = UDim2.new(0, 10, 0, 10)
+Title.BackgroundTransparency = 1
+Title.Text = "WANNA JOIN Deathless Aura ⛩️"
+Title.TextColor3 = Color3.fromRGB(255, 220, 120)
+Title.TextSize = 20
+Title.Font = Enum.Font.GothamBlack
+Title.Parent = Main
+
+local Question = Instance.new("TextLabel")
+Question.Size = UDim2.new(1, -30, 0, 35)
+Question.Position = UDim2.new(0, 15, 0, 60)
+Question.BackgroundTransparency = 1
+Question.Text = "Do you want to join Deathless Aura?"
+Question.TextColor3 = Color3.fromRGB(220, 220, 220)
+Question.TextSize = 15
+Question.Font = Enum.Font.Gotham
+Question.Parent = Main
+
+--==================================================
+-- YES
+--==================================================
+
+local Yes = Instance.new("TextButton")
+Yes.Size = UDim2.new(0, 145, 0, 45)
+Yes.Position = UDim2.new(0.5, -155, 0, 115)
+Yes.BackgroundColor3 = Color3.fromRGB(35, 95, 50)
+Yes.Text = "YES ✓"
+Yes.TextColor3 = Color3.fromRGB(255, 255, 255)
+Yes.TextSize = 17
+Yes.Font = Enum.Font.GothamBold
+Yes.Parent = Main
+
+local YesCorner = Instance.new("UICorner")
+YesCorner.CornerRadius = UDim.new(0, 10)
+YesCorner.Parent = Yes
+
+--==================================================
+-- NO
+--==================================================
+
+local No = Instance.new("TextButton")
+No.Size = UDim2.new(0, 145, 0, 45)
+No.Position = UDim2.new(0.5, 10, 0, 115)
+No.BackgroundColor3 = Color3.fromRGB(100, 35, 35)
+No.Text = "NO ✕"
+No.TextColor3 = Color3.fromRGB(255, 255, 255)
+No.TextSize = 17
+No.Font = Enum.Font.GothamBold
+No.Parent = Main
+
+local NoCorner = Instance.new("UICorner")
+NoCorner.CornerRadius = UDim.new(0, 10)
+NoCorner.Parent = No
+
+local Status = Instance.new("TextLabel")
+Status.Size = UDim2.new(1, -30, 0, 70)
+Status.Position = UDim2.new(0, 15, 0, 185)
+Status.BackgroundTransparency = 1
+Status.Text = "Choose an option above."
+Status.TextWrapped = true
+Status.TextColor3 = Color3.fromRGB(170, 170, 170)
+Status.TextSize = 14
+Status.Font = Enum.Font.Gotham
+Status.Parent = Main
+
+--==================================================
+-- JOIN FRAME
+--==================================================
+
+local JoinFrame = Instance.new("Frame")
+JoinFrame.Size = UDim2.new(1, 0, 1, 0)
+JoinFrame.BackgroundColor3 = Color3.fromRGB(18, 15, 12)
+JoinFrame.Visible = false
+JoinFrame.Parent = Main
+
+local JoinCorner = Instance.new("UICorner")
+JoinCorner.CornerRadius = UDim.new(0, 16)
+JoinCorner.Parent = JoinFrame
+
+--==================================================
+-- JOIN TITLE
+--==================================================
+
+local JoinTitle = Instance.new("TextLabel")
+JoinTitle.Size = UDim2.new(1, -20, 0, 35)
+JoinTitle.Position = UDim2.new(0, 10, 0, 5)
+JoinTitle.BackgroundTransparency = 1
+JoinTitle.Text = "Deathless Aura APPLICATION ⛩️"
+JoinTitle.TextColor3 = Color3.fromRGB(255, 220, 120)
+JoinTitle.TextSize = 18
+JoinTitle.Font = Enum.Font.GothamBlack
+JoinTitle.Parent = JoinFrame
+
+--==================================================
+-- NAME BOX
+--==================================================
+
+local NameBox = Instance.new("TextBox")
+NameBox.Size = UDim2.new(1, -30, 0, 36)
+NameBox.Position = UDim2.new(0, 15, 0, 42)
+NameBox.BackgroundColor3 = Color3.fromRGB(30, 26, 21)
+NameBox.PlaceholderText = "ENTER YOUR NAME..."
+NameBox.Text = ""
+NameBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+NameBox.PlaceholderColor3 = Color3.fromRGB(130, 130, 130)
+NameBox.TextSize = 14
+NameBox.Font = Enum.Font.Gotham
+NameBox.ClearTextOnFocus = false
+NameBox.Parent = JoinFrame
+
+local NameCorner = Instance.new("UICorner")
+NameCorner.CornerRadius = UDim.new(0, 9)
+NameCorner.Parent = NameBox
+
+local NameStroke = Instance.new("UIStroke")
+NameStroke.Color = Color3.fromRGB(130, 95, 45)
+NameStroke.Parent = NameBox
+
+--==================================================
+-- BOLD MESSAGE
+--==================================================
+
+local NotifyLabel = Instance.new("TextLabel")
+NotifyLabel.Size = UDim2.new(1, -30, 0, 24)
+NotifyLabel.Position = UDim2.new(0, 15, 0, 82)
+NotifyLabel.BackgroundTransparency = 1
+NotifyLabel.Text = ""
+NotifyLabel.TextColor3 = Color3.fromRGB(255, 220, 120)
+NotifyLabel.TextSize = 13
+NotifyLabel.Font = Enum.Font.GothamBlack
+NotifyLabel.TextXAlignment = Enum.TextXAlignment.Center
+NotifyLabel.Visible = false
+NotifyLabel.Parent = JoinFrame
+
+--==================================================
+-- POST LABEL
+--==================================================
+
+local PostLabel = Instance.new("TextLabel")
+PostLabel.Size = UDim2.new(1, -30, 0, 20)
+PostLabel.Position = UDim2.new(0, 15, 0, 108)
+PostLabel.BackgroundTransparency = 1
+PostLabel.Text = "SELECT YOUR POST:"
+PostLabel.TextColor3 = Color3.fromRGB(220, 190, 110)
+PostLabel.TextSize = 13
+PostLabel.TextXAlignment = Enum.TextXAlignment.Left
+PostLabel.Font = Enum.Font.GothamBold
+PostLabel.Parent = JoinFrame
+
+--==================================================
+-- 100 POSTS
+--==================================================
+
+local Posts = {
+	"ELITE LORD",
+	"SUPREME ADMIN",
+	"CO PROTECTOR",
+	"OVERLORD",
+	"ELITE WARRIOR",
+	"CO LORD",
+	"SUPREME GUARDIAN",
+	"ELITE SENTINEL",
+	"CO COMMANDER",
+	"LORD",
+
+	"SUPREME LORD",
+	"ELITE VANGUARD",
+	"CO WARRIOR",
+	"HIGH LORD",
+	"ELITE ADMIN",
+	"SUPREME PROTECTOR",
+	"CO GUARDIAN",
+	"ELITE COMMANDER",
+	"ROYAL LORD",
+	"SUPREME WARDEN",
+
+	"CO LORD COMMANDER",
+	"ELITE MARSHAL",
+	"SUPREME WARRIOR",
+	"CO VANGUARD",
+	"EMPIRE LORD",
+	"ELITE OVERSEER",
+	"SUPREME SENTINEL",
+	"CO MARSHAL",
+	"DARK LORD",
+	"ELITE WARDEN",
+
+	"SUPREME OVERLORD",
+	"CO OVERLORD",
+	"ELITE GUARDIAN",
+	"SUPREME COMMANDER",
+	"CO SENTINEL",
+	"ELITE CAPTAIN",
+	"SUPREME CAPTAIN",
+	"CO CAPTAIN",
+	"ELITE GENERAL",
+	"SUPREME GENERAL",
+
+	"CO GENERAL",
+	"ELITE OFFICER",
+	"SUPREME OFFICER",
+	"CO OFFICER",
+	"ELITE CHIEF",
+	"SUPREME CHIEF",
+	"CO CHIEF",
+	"ELITE DIRECTOR",
+	"SUPREME DIRECTOR",
+	"CO DIRECTOR",
+
+	"ELITE ARCHON",
+	"SUPREME ARCHON",
+	"CO ARCHON",
+	"ELITE REGENT",
+	"SUPREME REGENT",
+	"CO REGENT",
+	"ELITE COUNCILOR",
+	"SUPREME COUNCILOR",
+	"CO COUNCILOR",
+	"ELITE HIGH COUNCIL",
+
+	"SUPREME HIGH COUNCIL",
+	"CO HIGH COUNCIL",
+	"ELITE WAR COUNCIL",
+	"SUPREME WAR COUNCIL",
+	"CO WAR COUNCIL",
+	"ELITE ROYAL GUARD",
+	"SUPREME ROYAL GUARD",
+	"CO ROYAL GUARD",
+	"ELITE LEGION HEAD",
+	"SUPREME LEGION HEAD",
+
+	"CO LEGION HEAD",
+	"ELITE SQUAD HEAD",
+	"SUPREME SQUAD HEAD",
+	"CO SQUAD HEAD",
+	"ELITE STRIKE HEAD",
+	"SUPREME STRIKE HEAD",
+	"CO STRIKE HEAD",
+	"ELITE COMMAND STAFF",
+	"SUPREME COMMAND STAFF",
+	"CO COMMAND STAFF",
+
+	"ELITE CHIEF STRATEGIST",
+	"SUPREME CHIEF STRATEGIST",
+	"CO CHIEF STRATEGIST",
+	"ELITE STRATEGIST",
+	"SUPREME STRATEGIST",
+	"CO STRATEGIST",
+	"ELITE ADVISOR",
+	"SUPREME ADVISOR",
+	"CO ADVISOR",
+	"ELITE EXECUTIVE ADVISOR",
+
+	"SUPREME EXECUTIVE ADVISOR",
+	"CO EXECUTIVE ADVISOR",
+	"ELITE SENIOR WARRIOR",
+	"SUPREME SENIOR WARRIOR",
+	"CO SENIOR WARRIOR",
+	"ELITE SENIOR PROTECTOR",
+	"SUPREME SENIOR PROTECTOR",
+	"CO SENIOR PROTECTOR",
+	"GRAND LORD",
+	"SUPREME GRAND LORD"
+}
+
+--==================================================
+-- POST SCROLL
+--==================================================
+
+local PostList = Instance.new("ScrollingFrame")
+PostList.Name = "PostList"
+PostList.Size = UDim2.new(1, -30, 0, 115)
+PostList.Position = UDim2.new(0, 15, 0, 130)
+PostList.BackgroundColor3 = Color3.fromRGB(25, 21, 17)
+PostList.BorderSizePixel = 0
+PostList.ScrollBarThickness = 5
+PostList.CanvasSize = UDim2.new(0, 0, 0, 0)
+PostList.Parent = JoinFrame
+
+local PostCorner = Instance.new("UICorner")
+PostCorner.CornerRadius = UDim.new(0, 8)
+PostCorner.Parent = PostList
+
+local PostLayout = Instance.new("UIListLayout")
+PostLayout.Padding = UDim.new(0, 4)
+PostLayout.Parent = PostList
+
+local SelectedPost = nil
+local SelectedButton = nil
+
+--==================================================
+-- CREATE POST BUTTONS
+--==================================================
+
+for _, PostName in ipairs(Posts) do
+
+	local Button = Instance.new("TextButton")
+	Button.Size = UDim2.new(1, -8, 0, 30)
+	Button.BackgroundColor3 = Color3.fromRGB(38, 32, 25)
+	Button.Text = PostName
+	Button.TextColor3 = Color3.fromRGB(220, 220, 220)
+	Button.TextSize = 12
+	Button.Font = Enum.Font.GothamBold
+	Button.Parent = PostList
+
+	local Corner = Instance.new("UICorner")
+	Corner.CornerRadius = UDim.new(0, 7)
+	Corner.Parent = Button
+
+	Button.MouseButton1Click:Connect(function()
+
+		if SelectedButton then
+			SelectedButton.BackgroundColor3 =
+				Color3.fromRGB(38, 32, 25)
+		end
+
+		SelectedPost = PostName
+		SelectedButton = Button
+
+		Button.BackgroundColor3 =
+			Color3.fromRGB(120, 85, 35)
+
+		-- SHOW MESSAGE ABOVE POSTS
+		NotifyLabel.Text =
+			"AAYAN YA MAX KO BOL DENA ⛩️"
+
+		NotifyLabel.Visible = true
+
+	end)
+end
+
+PostLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+
+	PostList.CanvasSize = UDim2.new(
+		0,
+		0,
+		0,
+		PostLayout.AbsoluteContentSize.Y + 8
+	)
+
+end)
+
+--==================================================
+-- RESULT LABEL
+--==================================================
+
+local Result = Instance.new("TextLabel")
+Result.Size = UDim2.new(1, -160, 0, 38)
+Result.Position = UDim2.new(0, 15, 1, -48)
+Result.BackgroundTransparency = 1
+Result.Text = ""
+Result.TextWrapped = true
+Result.TextColor3 = Color3.fromRGB(255, 220, 120)
+Result.TextSize = 12
+Result.Font = Enum.Font.GothamBold
+Result.TextXAlignment = Enum.TextXAlignment.Left
+Result.Parent = JoinFrame
+
+--==================================================
+-- ENTER BUTTON
+--==================================================
+
+local Enter = Instance.new("TextButton")
+Enter.Size = UDim2.new(0, 130, 0, 38)
+Enter.Position = UDim2.new(1, -145, 1, -48)
+Enter.BackgroundColor3 = Color3.fromRGB(120, 85, 35)
+Enter.Text = "ENTER ✓"
+Enter.TextColor3 = Color3.fromRGB(255, 255, 255)
+Enter.TextSize = 14
+Enter.Font = Enum.Font.GothamBold
+Enter.Parent = JoinFrame
+
+local EnterCorner = Instance.new("UICorner")
+EnterCorner.CornerRadius = UDim.new(0, 9)
+EnterCorner.Parent = Enter
+
+--==================================================
+-- YES
+--==================================================
+
+Yes.MouseButton1Click:Connect(function()
+
+	Title.Visible = false
+	Question.Visible = false
+	Yes.Visible = false
+	No.Visible = false
+	Status.Visible = false
+
+	JoinFrame.Visible = true
+
+end)
+
+--==================================================
+-- NO
+--==================================================
+
+No.MouseButton1Click:Connect(function()
+
+	Title.Text = "Deathless Aura ⛩️"
+
+	Question.Text =
+		"TO APNE PAPA KI SCRIPT KYU USE KARRA BE BX 💩💩"
+
+	Yes.Visible = false
+	No.Visible = false
+
+	Status.Text = "Deathless Aura doesn't need you 😭"
+
+end)
+
+--==================================================
+-- ENTER
+--==================================================
+
+Enter.MouseButton1Click:Connect(function()
+
+	local Name = NameBox.Text
+
+	if Name == "" then
+
+		Result.Text = "⚠️ PEHLE NAME ENTER KARO!"
+
+		return
+	end
+
+	if not SelectedPost then
+
+		Result.Text = "⚠️ PEHLE EK POST SELECT KARO!"
+
+		return
+	end
+
+	Result.Text =
+		Name ..
+		" — " ..
+		SelectedPost ..
+		" OF Deathless Aura ⛩️"
+
+end)
+
+--==================================================
+-- DRAG SYSTEM
+--==================================================
+
+local Dragging = false
+local DragStart = nil
+local StartPosition = nil
+local DragMoved = false
+
+SideButton.InputBegan:Connect(function(Input)
+
+	if Input.UserInputType == Enum.UserInputType.MouseButton1
+		or Input.UserInputType == Enum.UserInputType.Touch then
+
+		Dragging = true
+		DragMoved = false
+
+		DragStart = Input.Position
+		StartPosition = SideButton.Position
+
+	end
+
+end)
+
+UserInputService.InputChanged:Connect(function(Input)
+
+	if not Dragging then
+		return
+	end
+
+	if Input.UserInputType ~= Enum.UserInputType.MouseMovement
+		and Input.UserInputType ~= Enum.UserInputType.Touch then
+		return
+	end
+
+	local Delta = Input.Position - DragStart
+
+	if math.abs(Delta.X) > 5
+		or math.abs(Delta.Y) > 5 then
+
+		DragMoved = true
+
+	end
+
+	SideButton.Position = UDim2.new(
+		StartPosition.X.Scale,
+		StartPosition.X.Offset + Delta.X,
+		StartPosition.Y.Scale,
+		StartPosition.Y.Offset + Delta.Y
+	)
+
+end)
+
+UserInputService.InputEnded:Connect(function(Input)
+
+	if Input.UserInputType == Enum.UserInputType.MouseButton1
+		or Input.UserInputType == Enum.UserInputType.Touch then
+
+		Dragging = false
+
+	end
+
+end)
+
+--==================================================
+-- OPEN / CLOSE
+--==================================================
+
+local Open = true
+
+SideButton.MouseButton1Click:Connect(function()
+
+	if DragMoved then
+		DragMoved = false
+		return
+	end
+
+	Open = not Open
+
+	Main.Visible = Open
+
+end)
+
+--==================================================
+-- INITIAL
+--==================================================
+
+Main.Visible = true
+JoinFrame.Visible = false
+NotifyLabel.Visible = false
